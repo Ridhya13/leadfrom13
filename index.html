@@ -204,7 +204,9 @@ em{font-style:italic}
 .pframe .halo{position:absolute;inset:-8%;border-radius:50%;background:conic-gradient(from 0deg,var(--pink),var(--lilac),var(--rose),var(--pink));filter:blur(40px);opacity:.45;animation:spin 14s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .portrait{position:relative;width:100%;height:100%;border-radius:200px 200px 32px 32px;background:linear-gradient(180deg,#ffc9dd,#ffb3cf 60%,#f59bc0);overflow:hidden}
-.portrait svg{position:absolute;inset:0;width:100%;height:100%}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 20%;filter:saturate(1.05) contrast(1.03);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(255,126,182,.18));pointer-events:none}
+.pframe:hover .portrait img{transform:scale(1.04)}
 .quote{font:400 clamp(28px,3vw,40px)/1.2 "Instrument Serif",serif;margin-top:28px}
 .quote .caret{display:inline-block;width:2px;height:.9em;background:var(--pink);vertical-align:-.1em;margin-left:3px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -461,22 +463,9 @@ body{font-size:16px}
 
 <section class="band host" id="ridhya">
   <div class="wrap">
-    <div class="pframe" aria-hidden="true">
-      <div class="halo"></div>
-      <div class="portrait">
-        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice">
-          <path d="M60 500 Q64 368 200 356 Q336 368 340 500Z" fill="#16090f"/>
-          <path d="M168 356 L200 392 L232 356" fill="none" stroke="#ffb3cf" stroke-width="3"/>
-          <rect x="180" y="306" width="40" height="56" rx="16" fill="#b57f62"/>
-          <path d="M120 215 Q112 104 200 96 Q288 104 280 215 L288 338 Q248 310 248 260 L152 260 Q152 310 112 338Z" fill="#1a120e"/>
-          <ellipse cx="200" cy="222" rx="64" ry="78" fill="#c68d6c"/>
-          <path d="M136 198 Q150 128 208 132 Q258 136 266 198 Q228 168 200 158 Q170 172 136 198Z" fill="#1a120e"/>
-          <circle cx="177" cy="222" r="5" fill="#1a120e"/><circle cx="223" cy="222" r="5" fill="#1a120e"/>
-          <path d="M182 256 Q200 270 218 256" fill="none" stroke="#1a120e" stroke-width="4" stroke-linecap="round"/>
-          <path d="M128 204 Q120 122 200 114 Q280 122 272 204" fill="none" stroke="#16090f" stroke-width="8" stroke-linecap="round"/>
-          <rect x="112" y="192" width="26" height="46" rx="12" fill="#16090f"/><rect x="262" y="192" width="26" height="46" rx="12" fill="#16090f"/>
-        </svg>
-      </div>
+    <div class="pframe">
+      <div class="halo" aria-hidden="true"></div>
+      <div class="portrait"><img src="ridhya.jpg" alt="Ridhya Ramesh speaking into a podcast microphone in the studio" width="860" height="1000" loading="lazy" decoding="async"></div>
     </div>
     <div>
       <span class="tag">Your host</span>
